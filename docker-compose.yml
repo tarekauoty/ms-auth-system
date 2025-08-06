@@ -1,0 +1,115 @@
+version: '3.8'
+
+services:
+  auth:
+    container_name: auth_microservice
+    image: auth_system:latest
+    build:
+      context: .
+      dockerfile: ./Dockerfile.dev
+    command: 'npm run start:dev auth'
+    ports:
+      - '5000:5000'
+    env_file:
+      - .env
+    environment:
+      - us=auth
+      - DOCKER_IMAGE=auth_system:latest
+    restart: unless-stopped
+    volumes:
+      - ./apps:/usr/local/app/apps
+      - ./logs:/usr/local/app/logs
+      - ./common:/usr/local/app/common
+      - ./tsconfig.json:/usr/local/app/tsconfig.json
+      - ./configs:/usr/local/app/configs
+      - ./decorators:/usr/local/app/decorators
+      - ./constants:/usr/local/app/constants
+
+    depends_on:
+      - mongo
+      - rabbitmq
+      - user
+      - staff
+
+  user:
+    container_name: user_microservice
+    image: user_system:latest
+    build:
+      context: .
+      dockerfile: ./Dockerfile.dev
+    command: 'npm run start:dev user'
+    ports:
+      - '5050:5050'
+    env_file:
+      - .env
+    environment:
+      - us=user
+      - DOCKER_IMAGE=user_system:latest
+    restart: unless-stopped
+    volumes:
+      - ./apps:/usr/local/app/apps
+      - ./logs:/usr/local/app/logs
+      - ./common:/usr/local/app/common
+      - ./tsconfig.json:/usr/local/app/tsconfig.json
+      - ./configs:/usr/local/app/configs
+      - ./decorators:/usr/local/app/decorators
+      - ./constants:/usr/local/app/constants
+
+    depends_on:
+      - mongo
+      - rabbitmq
+
+  staff:
+    container_name: staff_microservice
+    image: staff_system:latest
+    build:
+      context: .
+      dockerfile: ./Dockerfile.dev
+    command: 'npm run start:dev staff'
+    ports:
+      - '5040:5040'
+    env_file:
+      - .env
+    environment:
+      - us=staff
+      - DOCKER_IMAGE=staff_system:latest
+    restart: unless-stopped
+    volumes:
+      - ./apps:/usr/local/app/apps
+      - ./logs:/usr/local/app/logs
+      - ./common:/usr/local/app/common
+      - ./tsconfig.json:/usr/local/app/tsconfig.json
+      - ./configs:/usr/local/app/configs
+      - ./decorators:/usr/local/app/decorators
+      - ./constants:/usr/local/app/constants
+    depends_on:
+      - mongo
+      - rabbitmq
+
+  rabbitmq:
+    container_name: auth_rabbitmq
+    image: rabbitmq:3-management
+    restart: unless-stopped
+    ports:
+      - '5672:5672'
+      - '15672:15672'
+    expose:
+      - '5672'
+      - '15672'
+    environment:
+      - RABBITMQ_DEFAULT_USER=admin
+      - RABBITMQ_DEFAULT_PASS=admin
+
+  mongo:
+    container_name: auth_mongo
+    image: mongo:latest
+    restart: unless-stopped
+    ports:
+      - '27017:27017'
+    expose:
+      - '27017'
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=root
+      - MONGO_INITDB_ROOT_PASSWORD=root
+    volumes:
+      - ./data_mongo:/data/db

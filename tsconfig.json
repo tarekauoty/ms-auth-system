@@ -17,6 +17,16 @@
     "noImplicitAny": false,
     "strictBindCallApply": false,
     "forceConsistentCasingInFileNames": false,
-    "noFallthroughCasesInSwitch": false
+    "noFallthroughCasesInSwitch": false,
+    "paths": {
+      "@configs/auth": ["configs/auth"],
+      "@configs/auth/*": ["configs/auth/*"],
+      "@configs/staff": ["configs/staff"],
+      "@configs/staff/*": ["configs/staff/*"],
+      "@configs/user": ["configs/user"],
+      "@configs/user/*": ["configs/user/*"],
+      "@common/*": ["common/*"],
+      "@common": ["common"]
+    }
   }
 }

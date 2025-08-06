@@ -1,0 +1,18 @@
+FROM node:20.11.0-slim
+
+# Create work directory
+WORKDIR /usr/local/app
+
+# Copy app source to work directory
+COPY tsconfig.json package.json /usr/local/app/
+
+
+# Install app dependencies
+RUN npm install --force
+RUN npm i -g @nestjs/cli
+COPY nest-cli.json /usr/local/app/
+COPY webpack.config.js /usr/local/app/
+
+EXPOSE 5000
+
+CMD ["npm", "run", "start:dev"]
