@@ -50,9 +50,7 @@ export class AuthService {
     const refreshToken = this.jwtService.sign(
       { id: user._id, role: user.role },
       {
-        secret:
-          this.configService.get<string>('auth.jwt.refresh.secret') ||
-          process.env.REFRESH_TOKEN_SECRET,
+        secret: this.configService.get<string>('auth.jwt.refresh.secret'),
         expiresIn: this.configService.get<string>('auth.jwt.refresh.expiresIn'),
       },
     );
